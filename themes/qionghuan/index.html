@@ -34,7 +34,7 @@ footer{display:flex;justify-content:center;align-items:center;gap:18px;border-to
 </style>
 </head>
 <body>
-<main>
+<main id="qionghuan-v2">
 <section id="stage" aria-label="交互式环城监控示意">
 <canvas class="screen" id="scene" aria-hidden="true"></canvas>
 <canvas class="screen" id="hud" aria-hidden="true"></canvas>
@@ -53,6 +53,10 @@ footer{display:flex;justify-content:center;align-items:center;gap:18px;border-to
 </dialog>
 <script>
 'use strict';
+/* This page owns the viewport and live socket. Honor Kerr v7's single-instance guard. */
+if (location.pathname === '/' && !/^#\/?admin(?:[/?]|$)/i.test(location.hash)
+    && document.querySelector('body > main#qionghuan-v2 > #stage')
+    && document.querySelector('head > style#kerr-v7-theme')) window.__kerrV7 = true;
 /* MONOLITH • sectional engine. Original perspective-correct triangle rasterizer.
    Inverse-depth test, procedural formwork maps, illuminated conduit geometry.
    Units and trajectories are schematic, not inferred real-world topology. */
